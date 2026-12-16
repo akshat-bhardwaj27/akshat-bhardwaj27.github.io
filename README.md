@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:00e5ff,100:8a2be2&height=200&section=header&text=Akshat%20Bhardwaj&fontSize=50&fontColor=ffffff" alt="Akshat Bhardwaj" width="100%">
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=42&duration=3000&color=00FF9C&center=true&vCenter=true&repeat=false&width=600&height=70&lines=Akshat+Bhardwaj" alt="Akshat Bhardwaj">
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&color=00FF9C&center=true&vCenter=true&width=600&lines=%24+whoami;B.Tech+CSE+%40+Manipal+University+Jaipur;Learning+SDE%2C+AI+and+ML" alt="Typing introduction">
 
