@@ -4,7 +4,7 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&color=00FF9C&center=true&vCenter=true&width=600&lines=%24+whoami;B.Tech+CSE+%40+Manipal+University+Jaipur;Learning+SDE%2C+AI+and+ML" alt="Typing introduction">
 
-## 🌐 [Explore my portfolio →](https://akshatbhardwaj.github)
+## 🌐 [Explore my portfolio →](https://akshatbhardwaj.github
 
 My learning, projects, skills and LeetCode progress are all there.
 
