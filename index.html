@@ -92,9 +92,6 @@ main{position:relative;z-index:1;padding-bottom:96px}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--cyan);border-radius:12px;padding:24px;width:min(360px,92vw)}
 dialog[open]{animation:pop .25s}
 dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
-.amt{display:flex;gap:10px;margin:16px 0}
-.amt button{flex:1;font:600 14px var(--mono);background:none;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;cursor:pointer}
-.amt button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
 .close{float:right;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
 @keyframes spin{to{rotate:360deg}}
 @keyframes fall{to{opacity:0;translate:0 26px}}
@@ -121,7 +118,7 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
 <div id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
 <div id="hud" aria-hidden="true"><svg viewBox="0 0 44 44"><g class="spin"><path d="M8 16V8h8M28 8h8v8M36 28v8h-8M16 36H8v-8"/></g><path d="M22 14v5M22 25v5M14 22h5M25 22h5"/><circle cx="22" cy="22" r="1.5" fill="currentColor"/></svg><span></span></div>
 <button class="btn" id="coffee" type="button">☕ Buy me a coffee</button>
-<dialog id="pay" aria-labelledby="payh"><button class="close" type="button" aria-label="Close">×</button><h3 id="payh">Buy me a coffee</h3><p style="margin-top:10px;color:var(--muted)">Support my learning and side projects.</p><div class="amt"><button type="button" aria-pressed="true">₹49</button><button type="button" aria-pressed="false">₹99</button><button type="button" aria-pressed="false">₹199</button></div><button class="btn" id="go" type="button" style="width:100%">Pay with Razorpay</button><p id="paymsg" role="status" style="margin:12px 0 0;font-size:14px;color:var(--muted)"></p></dialog>
+<dialog id="pay" aria-labelledby="payh"><button class="close" type="button" aria-label="Close">×</button><h3 id="payh">Buy me a coffee</h3><p style="margin-top:10px;color:var(--muted)">Support my learning and side projects.</p><button class="btn" id="go" type="button" style="width:100%;margin-top:16px">Pay with Razorpay</button><p id="paymsg" role="status" style="margin:12px 0 0;font-size:14px;color:var(--muted)"></p></dialog>
 <header><nav aria-label="Main">
   <a class="brand" href="#top">akshat bhardwaj</a>
   <a href="#about">about</a><a href="#education">education</a><a href="#learning">learning</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#leetcode">leetcode</a><a href="#contact">contact</a>
@@ -329,14 +326,13 @@ var CONFIG={
   }
 })();
 (function(){
-  var dlg=document.getElementById('pay'),msg=document.getElementById('paymsg'),amts=dlg.querySelectorAll('.amt button'),amt='₹49';
+  var dlg=document.getElementById('pay'),msg=document.getElementById('paymsg');
   document.getElementById('coffee').onclick=function(){msg.textContent='';dlg.showModal()};
   dlg.querySelector('.close').onclick=function(){dlg.close()};
   dlg.addEventListener('click',function(e){if(e.target===dlg){var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
-  amts.forEach(function(b){b.onclick=function(){amt=b.textContent;amts.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
   document.getElementById('go').onclick=function(){
     if(!CONFIG.PAY_LINK){msg.textContent='Payments are not set up yet.';return}
-    msg.textContent='Enter '+amt+' on the Razorpay page.';
+    msg.textContent='Enter your amount on the Razorpay page.';
     window.open(CONFIG.PAY_LINK,'_blank','noopener');
   };
 
