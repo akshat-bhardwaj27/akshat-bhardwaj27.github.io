@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
   <p>Open to internships, collaborations and AI side projects. Please 🙏 <span id="how">The form shows that I know how to add Database 😝.</span></p>
   <form id="f">
     <label>Name<input name="n" required autocomplete="name"></label>
-    
+  
     <label>Message<textarea name="m" required></textarea></label>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div><button class="btn" type="submit">The form shows that I know how to add Database 😝</button></div>
@@ -226,7 +226,7 @@ var CONFIG={
     ev.preventDefault();
     var d=new FormData(form);
     if(d.get('website'))return;
-    if(!db){location.href='mailto:bhardwaj.akshat27@gmail.com?subject='+encodeURIComponent('Portfolio message from '+d.get('n'))+'&body='+encodeURIComponent(d.get('m')+'\n\n— '+d.get('n')+' ('+d.get('e')+')');return}
+    if(!db){location.href='mailto:bhardwaj.akshat27@gmail.com?subject='+encodeURIComponent('Portfolio message from '+d.get('n'))+'&body='+encodeURIComponent(d.get('m')+'\n\n— '+d.get('n'));return}
     var btn=form.querySelector('[type=submit]');btn.disabled=true;st.textContent='Sending…';
     fetch(CONFIG.SUPABASE_URL+'/rest/v1/messages',{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:d.get('n'),email:d.get('e'),message:d.get('m')})})
     .then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(r.status+' '+t)});form.reset();st.textContent='Message sent. Thank you!'})
