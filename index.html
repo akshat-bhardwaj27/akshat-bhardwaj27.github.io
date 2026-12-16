@@ -228,7 +228,7 @@ var CONFIG={
     if(d.get('website'))return;
     if(!db){location.href='mailto:bhardwaj.akshat27@gmail.com?subject='+encodeURIComponent('Portfolio message from '+d.get('n'))+'&body='+encodeURIComponent(d.get('m')+'\n\n— '+d.get('n'));return}
     var btn=form.querySelector('[type=submit]');btn.disabled=true;st.textContent='Sending…';
-    fetch(CONFIG.SUPABASE_URL+'/rest/v1/messages',{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:d.get('n'),email:d.get('e'),message:d.get('m')})})
+    fetch(CONFIG.SUPABASE_URL+'/rest/v1/messages',{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:d.get('n'),message:d.get('m')})
     .then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(r.status+' '+t)});form.reset();st.textContent='Message sent. Thank you!'})
     .catch(function(err){console.error(err);st.textContent='Could not send. Please email me instead. ('+err.message+')'})
     .then(function(){btn.disabled=false});
