@@ -133,7 +133,6 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
   #coffee{width:48px;height:48px;padding:0;border-radius:50%;font-size:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #coffee::before{content:"☕";font-size:22px}
 }
-<style>
 /* Project cards: Baba Astrologer + under construction */
 .proj.feat{position:relative;overflow:hidden;border-color:rgba(255,180,84,.45);background:linear-gradient(160deg,#16213a,var(--panel) 55%)}
 .proj.feat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--amber),var(--cyan),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borderspin 6s linear infinite;pointer-events:none}
@@ -155,6 +154,7 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
 @keyframes tw{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.5}}
 .proj.uc{position:relative;overflow:hidden;border-style:dashed;border-color:rgba(255,180,84,.5)}
 .proj.uc h3{color:var(--text)}
+.proj.uc{align-self:start}
 .hazard{position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,#1a1000 12px 24px);background-size:34px 100%;animation:haz 1s linear infinite}
 @keyframes haz{to{background-position:34px 0}}
 .proj.uc .status{margin-top:14px}
