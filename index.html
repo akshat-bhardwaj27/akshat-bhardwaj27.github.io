@@ -133,6 +133,44 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
   #coffee{width:48px;height:48px;padding:0;border-radius:50%;font-size:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #coffee::before{content:"☕";font-size:22px}
 }
+<style>
+/* Project cards: Baba Astrologer + under construction */
+.proj.feat{position:relative;overflow:hidden;border-color:rgba(255,180,84,.45);background:linear-gradient(160deg,#16213a,var(--panel) 55%)}
+.proj.feat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--amber),var(--cyan),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borderspin 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes borderspin{to{--a:360deg}}
+.zodiac{position:relative;width:min(190px,60%);aspect-ratio:1;margin:0 auto 14px}
+.zodiac svg{width:100%;height:100%;overflow:visible}
+.zring{transform-box:view-box;transform-origin:100px 100px}
+.zring.r1{animation:zspin 40s linear infinite}
+.zring.r2{animation:zspin 22s linear infinite reverse}
+.zring.r3{animation:zspin 9s linear infinite}
+.zpulse{transform-box:fill-box;transform-origin:center;animation:zp 3s ease-in-out infinite}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.glowt{background:linear-gradient(90deg,var(--amber),#fff,var(--cyan),var(--amber));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 6s linear infinite}
+.proj.feat:hover .zring.r1{animation-duration:12s}
+.proj.feat:hover .zring.r2{animation-duration:7s}
+@keyframes zspin{to{rotate:360deg}}
+@keyframes zp{50%{scale:1.12;opacity:.7}}
+@keyframes tw{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.5}}
+.proj.uc{position:relative;overflow:hidden;border-style:dashed;border-color:rgba(255,180,84,.5)}
+.proj.uc h3{color:var(--text)}
+.hazard{position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,#1a1000 12px 24px);background-size:34px 100%;animation:haz 1s linear infinite}
+@keyframes haz{to{background-position:34px 0}}
+.proj.uc .status{margin-top:14px}
+.status.warn{color:var(--amber);animation:blinkw 1.6s ease-in-out infinite}
+@keyframes blinkw{50%{opacity:.45}}
+.gears{position:relative;height:96px;margin:18px 0 6px}
+.gear{position:absolute;color:var(--amber);opacity:.9}
+.gear.g1{width:70px;height:70px;left:calc(50% - 62px);top:10px;animation:zspin 6s linear infinite}
+.gear.g2{width:48px;height:48px;left:calc(50% + 2px);top:44px;color:var(--cyan);animation:zspin 4.3s linear infinite reverse}
+.dots b{display:inline-block;animation:dotj 1.2s ease-in-out infinite}
+.dots b:nth-child(2){animation-delay:.2s}.dots b:nth-child(3){animation-delay:.4s}
+@keyframes dotj{0%,60%,100%{translate:0 0}30%{translate:0 -6px}}
+.pbar{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:4px 0 16px}
+.pbar div{height:100%;width:62%;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--cyan) 0 10px,#2a8fa3 10px 20px);background-size:28px 100%;animation:haz 1s linear infinite,pgrow 5s ease-in-out infinite alternate}
+@keyframes pgrow{from{width:35%}to{width:78%}}
+@media (prefers-reduced-motion:reduce){.proj.feat::before,.zring,.zpulse,.star,.glowt,.hazard,.status.warn,.gear,.dots b,.pbar div{animation:none}}
 </style>
 </head>
 <body>
@@ -193,9 +231,43 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
 <section id="projects">
   <h2>projects</h2>
   <div class="grid">
-    <article class="proj"><h3>Project One</h3><p>Abhi upload karna baaki hai, vacation chalraha so aalas 🤷🏻‍♂️</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="links"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Live demo</a><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Source</a></div></article>
-    <article class="proj"><h3>Project Two</h3><p>Same iska bhi</p><div class="tags"><span>Python</span><span>Machine learning</span></div><div class="links"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Live demo</a><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Source</a></div></article>
-    <article class="proj"><h3>Project Three</h3><p>Haa baba karenge.</p><div class="tags"><span>C++</span><span>OOP</span><span>DSA</span></div><div class="links"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Live demo</a><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Source</a></div></article>
+    <article class="proj feat">
+      <div class="zodiac" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><radialGradient id="zg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb454" stop-opacity=".35"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="96" fill="url(#zg)" class="zpulse"/>
+          <g class="zring r1"><circle cx="100" cy="100" r="88" fill="none" stroke="#5ccfe6" stroke-opacity=".55" stroke-dasharray="2 6"/>
+            <g fill="#ffb454" font-family="serif" font-size="13" text-anchor="middle">
+              <text x="100" y="20">♈︎</text><text x="144" y="32">♉︎</text><text x="176" y="62">♊︎</text><text x="188" y="106">♋︎</text><text x="176" y="150">♌︎</text><text x="144" y="182">♍︎</text>
+              <text x="100" y="194">♎︎</text><text x="56" y="182">♏︎</text><text x="24" y="150">♐︎</text><text x="12" y="106">♑︎</text><text x="24" y="62">♒︎</text><text x="56" y="32">♓︎</text>
+            </g></g>
+          <g class="zring r2"><circle cx="100" cy="100" r="62" fill="none" stroke="#ffb454" stroke-opacity=".6"/>
+            <polygon points="100,38 153.7,131 46.3,131" fill="none" stroke="#5ccfe6" stroke-opacity=".7"/>
+            <polygon points="100,162 46.3,69 153.7,69" fill="none" stroke="#5ccfe6" stroke-opacity=".7"/>
+            <circle cx="100" cy="38" r="4" fill="#7fd68b"/></g>
+          <g class="zring r3"><circle cx="100" cy="100" r="34" fill="none" stroke="#7fd68b" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="134" cy="100" r="3.5" fill="#ffb454"/></g>
+          <circle cx="100" cy="100" r="9" fill="#ffb454" class="zpulse"/>
+        </svg>
+        <i class="star" style="left:8%;top:18%;--d:0s"></i><i class="star" style="left:88%;top:12%;--d:.7s"></i><i class="star" style="left:78%;top:82%;--d:1.4s"></i><i class="star" style="left:14%;top:78%;--d:2.1s"></i><i class="star" style="left:50%;top:4%;--d:.3s"></i>
+      </div>
+      <span class="status">building</span>
+      <h3 class="glowt">Baba Astrologer</h3>
+      <p>A Vedic astrology app. Birth charts are calculated with PyJHora and an AI agent (via OpenRouter) turns them into readable predictions and muhurta guidance, wrapped in a 3D interface.</p>
+      <div class="tags"><span>Python</span><span>PyJHora</span><span>OpenRouter</span><span>AI Agent</span></div>
+      <div class="links"><a href="https://github.com/akshat-bhardwaj27/baba_astrologer" target="_blank" rel="noopener">Source</a></div>
+    </article>
+    <article class="proj uc">
+      <div class="gears" aria-hidden="true">
+        <svg class="gear g1" viewBox="0 0 48 48"><path fill="currentColor" d="M24 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM21 2h6l1 6 4 2 5-3 4 4-3 5 2 4 6 1v6l-6 1-2 4 3 5-4 4-5-3-4 2-1 6h-6l-1-6-4-2-5 3-4-4 3-5-2-4-6-1v-6l6-1 2-4-3-5 4-4 5 3 4-2z" fill-rule="evenodd"/></svg>
+        <svg class="gear g2" viewBox="0 0 48 48"><path fill="currentColor" d="M24 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM21 2h6l1 6 4 2 5-3 4 4-3 5 2 4 6 1v6l-6 1-2 4 3 5-4 4-5-3-4 2-1 6h-6l-1-6-4-2-5 3-4-4 3-5-2-4-6-1v-6l6-1 2-4-3-5 4-4 5 3 4-2z" fill-rule="evenodd"/></svg>
+      </div>
+      <div class="hazard" aria-hidden="true"></div>
+      <span class="status warn">under construction</span>
+      <h3>Something new is brewing</h3>
+      <p>Project two is being built right now. Check back soon<span class="dots" aria-hidden="true"><b>.</b><b>.</b><b>.</b></span></p>
+      <div class="pbar" role="img" aria-label="Progress bar, work in progress"><div></div></div>
+      <div class="tags"><span>coming soon</span><span>stay tuned</span></div>
+    </article>
   </div>
 </section>
 
@@ -213,11 +285,11 @@ dialog::backdrop{background:rgba(5,10,18,.75);backdrop-filter:blur(4px)}
 <section id="leetcode">
   <h2>leetcode</h2>
   <div class="lc">
-    <div><div class="big">159</div><div class="m" style="font:14px var(--mono);color:var(--muted)">problems solved · <a href="https://leetcode.com/u/akshatbhardwaj27/" target="_blank" rel="noopener">akshatbhardwaj27</a><br>338 submissions in the past year · 78 active days · 2 badges</div></div>
+    <div><div class="big">174</div><div class="m" style="font:14px var(--mono);color:var(--muted)">problems solved · <a href="https://leetcode.com/u/akshatbhardwaj27/" target="_blank" rel="noopener">akshatbhardwaj27</a><br>363 submissions in the past year · 81 active days · 2 badges</div></div>
     <div>
-      <div class="row"><span class="k">Easy</span><div class="track"><div class="fill" style="width:75%;background:var(--ok)"></div></div><span>109</span></div>
-      <div class="row"><span class="k">Medium</span><div class="track"><div class="fill" style="width:25%;background:var(--amber)"></div></div><span>37</span></div>
-      <div class="row"><span class="k">Hard</span><div class="track"><div class="fill" style="width:5%;background:#ff7a7a"></div></div><span>7</span></div>
+      <div class="row"><span class="k">Easy</span><div class="track"><div class="fill" style="width:72%;background:var(--ok)"></div></div><span>125</span></div>
+      <div class="row"><span class="k">Medium</span><div class="track"><div class="fill" style="width:24%;background:var(--amber)"></div></div><span>41</span></div>
+      <div class="row"><span class="k">Hard</span><div class="track"><div class="fill" style="width:5%;background:#ff7a7a"></div></div><span>8</span></div>
     </div>
   </div>
 </section>
@@ -275,7 +347,7 @@ var CONFIG={
     ['<span class="p">$</span> cat stack.txt','cmd'],
     ['<span class="k">Java · C++ · Python · HTML/CSS/JS</span>','out'],
     ['<span class="p">$</span> ls projects/','cmd'],
-    ['project-one  project-two  project-three','out'],
+    ['baba-astrologer  coming-soon','out'],
     ['<span class="p">$</span> status','cmd'],
     ['<span class="a">learning SDE, AI engineering, ML and LLMs</span>','out']
   ];
