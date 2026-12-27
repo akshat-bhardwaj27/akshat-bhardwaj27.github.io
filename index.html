@@ -483,7 +483,7 @@ var CONFIG={
   document.querySelectorAll('h2').forEach(function(h){once(h,function(){var t=h.textContent,n=0,id=setInterval(function(){n++;h.textContent=t.slice(0,n)+t.slice(n).replace(/\S/g,function(){return '01<>/#{}'[Math.random()*8|0]});if(n>=t.length)clearInterval(id)},45)})});
   var big=document.querySelector('.big'),total=+big.textContent;
   once(big,function(){var t0=performance.now();(function up(t){var k=Math.max(0,Math.min(1,(t-t0)/1200));big.textContent=Math.round((+big.dataset.n||total)*k);if(k<1)requestAnimationFrame(up)})(t0)});
-  document.querySelectorAll('.fill').forEach(function(el){var w=el.style.width;el.style.width='0';el.style.transition='width 1.2s';once(el.parentNode,function(){el.style.width=el.dataset.w||w})
+  document.querySelectorAll('.fill').forEach(function(el){var w=el.style.width;el.style.width='0';el.style.transition='width 1.2s';once(el.parentNode,function(){el.style.width=el.dataset.w||w})});
 })();
 </script>
 <style>
